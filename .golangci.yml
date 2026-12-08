@@ -1,12 +1,13 @@
 ---
 version: "2"
 run:
-  # sing-box gates the QUIC and WireGuard outbounds behind these tags, and the
-  # release binary is built with them. Without them here the linter never sees
-  # the code that actually ships.
+  # sing-box gates the QUIC and WireGuard outbounds and uTLS (which Reality
+  # needs) behind these tags, and the release binary is built with them.
+  # Without them here the linter never sees the code that actually ships.
   build-tags:
     - with_quic
     - with_wireguard
+    - with_utls
 linters:
   default: all
   disable:

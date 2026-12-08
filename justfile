@@ -3,7 +3,7 @@ default:
 
 build:
     @echo 'building hamzad'
-    go build -tags with_quic,with_wireguard -o hamzad ./cmd/hamzad
+    go build -tags with_quic,with_wireguard,with_utls -o hamzad ./cmd/hamzad
 
 run *ARGS:
     go run ./cmd/hamzad {{ ARGS }}
@@ -13,7 +13,7 @@ run *ARGS:
 # different (missing) file per package and is silently ignored.
 test:
     GORACE="suppressions={{ justfile_directory() }}/race-suppressions.txt" \
-        go test -race -v -tags with_quic,with_wireguard ./... -covermode=atomic -coverprofile=coverage.out
+        go test -race -v -tags with_quic,with_wireguard,with_utls ./... -covermode=atomic -coverprofile=coverage.out
 
 lint:
     golangci-lint run -c .golangci.yml

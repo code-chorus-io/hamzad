@@ -15,10 +15,10 @@ concurrency:
   cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
 env:
-  # QUIC and WireGuard outbounds sit behind sing-box build tags and the release
+  # QUIC and WireGuard outbounds and uTLS sit behind sing-box build tags and the release
   # binary is built with them (see .goreleaser.yaml). CI has to compile the same
   # code, or a break in a tag-gated path only surfaces at release time.
-  BUILD_TAGS: with_quic,with_wireguard
+  BUILD_TAGS: with_quic,with_wireguard,with_utls
 
 jobs:
   lint:

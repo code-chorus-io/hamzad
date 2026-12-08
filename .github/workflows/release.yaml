@@ -10,7 +10,7 @@ permissions:
 env:
   # Keep in step with .goreleaser.yaml and test.yaml: the pre-release check has
   # to compile the same tag-gated code the release binary contains.
-  BUILD_TAGS: with_quic,with_wireguard
+  BUILD_TAGS: with_quic,with_wireguard,with_utls
 
 jobs:
   # The test workflow triggers on push-to-main and pull requests, so a tag push

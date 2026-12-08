@@ -17,10 +17,13 @@ builds:
       - CGO_ENABLED=0
     # QUIC and WireGuard protocols sit behind sing-box build tags. Without them
     # hysteria2, tuic and wireguard outbounds compile fine and then fail at
-    # launch with "unknown outbound type", which is a bad way to find out.
+    # launch with "unknown outbound type", which is a bad way to find out. uTLS
+    # is the same story for any link with fp= or Reality (pbk=): without
+    # with_utls the relay refuses to start.
     tags:
       - with_quic
       - with_wireguard
+      - with_utls
     flags:
       - -trimpath
     # No -X for the version: the CLI reports versioninfo.Short(), which reads
