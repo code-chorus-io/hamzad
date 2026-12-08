@@ -24,7 +24,7 @@ func newCrypt(t *testing.T) (*store.Store, crypt.Crypt) {
 		t.Fatalf("Ensure: %v", err)
 	}
 
-	id, err := age.GenerateX25519Identity()
+	id, err := age.GenerateX25519Identity() //nolint:staticcheck // SA1019: tests the X25519 recipients real stores use
 	if err != nil {
 		t.Fatalf("GenerateX25519Identity: %v", err)
 	}

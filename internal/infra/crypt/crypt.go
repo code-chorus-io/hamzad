@@ -192,14 +192,14 @@ func readRecipientLines(path string) ([]string, error) {
 func parseRecipient(line string) (age.Recipient, error) {
 	switch {
 	case strings.HasPrefix(line, "age1"):
-		r, err := age.ParseX25519Recipient(line)
+		r, err := age.ParseX25519Recipient(line) //nolint:staticcheck // SA1019: not post-quantum, but existing stores use it
 		if err != nil {
 			return nil, fmt.Errorf("parsing age recipient: %w", err)
 		}
 
 		return r, nil
 	case strings.HasPrefix(line, "ssh-"):
-		r, err := agessh.ParseRecipient(line)
+		r, err := agessh.ParseRecipient(line) //nolint:staticcheck // SA1019: not post-quantum, but SSH keys are a supported recipient type
 		if err != nil {
 			return nil, fmt.Errorf("parsing ssh recipient: %w", err)
 		}

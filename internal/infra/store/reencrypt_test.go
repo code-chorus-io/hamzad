@@ -18,7 +18,7 @@ import (
 func newIdentity(t *testing.T) (string, string) {
 	t.Helper()
 
-	id, err := age.GenerateX25519Identity()
+	id, err := age.GenerateX25519Identity() //nolint:staticcheck // SA1019: tests the X25519 recipients real stores use
 	if err != nil {
 		t.Fatalf("GenerateX25519Identity: %v", err)
 	}
