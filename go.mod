@@ -20,7 +20,7 @@ require (
 	github.com/things-go/go-socks5 v0.1.4
 	github.com/urfave/cli/v3 v3.14.0
 	golang.org/x/crypto v0.60.0
-	golang.org/x/sys v0.50.0
+	golang.org/x/sys v0.51.0
 	golang.org/x/term v0.48.0
 )
 
