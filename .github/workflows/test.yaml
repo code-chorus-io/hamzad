@@ -28,7 +28,7 @@ jobs:
       - uses: actions/setup-go@v7
         with:
           go-version-file: "go.mod"
-      - uses: golangci/golangci-lint-action@v9
+      - uses: golangci/golangci-lint-action@v10
         with:
           # Pinned, not "latest": with default:all in .golangci.yml, a
           # golangci-lint release that adds a linter reds main with no change
